@@ -25,7 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="theme-color" content="#14221c">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="overview.css">
+  <link rel="stylesheet" href="overview.css?v=studio">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -42,13 +42,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main>
     <section id="overview-view" class="overview">
       <header class="overview-header">
-        <div><p class="kicker">AGENT DASHBOARD</p><h1 tabindex="-1">Welcome, Avery.</h1><p>See where each client stands and what needs your attention next.</p></div>
-        <button class="primary" data-view="agent">Open agent workspace</button>
+        <div class="welcome-copy"><p class="kicker">AGENT DASHBOARD</p><h1 tabindex="-1">Welcome, Avery.</h1><p>See where each client stands and what needs your attention next.</p>
+          <button class="primary" data-view="agent">Open agent workspace</button>
+        </div>
+        <a class="next-appointment" href="#schedule-title">
+          <span class="appointment-label">NEXT APPOINTMENT</span>
+          <span class="appointment-name">Home inspection</span>
+          <span>Sep 8 · 10 AM · Jordan Rivera</span>
+          <span class="appointment-link">View schedule</span>
+        </a>
       </header>
       <div class="overview-summary" aria-label="Portfolio summary">
-        <div><strong>3</strong><span>Active clients</span><small>1 buyer · 1 seller · 1 lease</small></div>
-        <div><strong>3</strong><span>Upcoming appointments</span><small>Across all sample clients</small></div>
-        <div><strong id="review-count">2</strong><span id="review-label">Documents to review</span><small id="review-caption">Mark reviewed below</small></div>
+        <div><span>Active clients</span><strong>3</strong><small>1 buyer · 1 seller · 1 lease</small></div>
+        <div><span>Upcoming appointments</span><strong>3</strong><small>Across all sample clients</small></div>
+        <div><span id="review-label">Documents to review</span><strong id="review-count">2</strong><small id="review-caption">Mark reviewed below</small></div>
       </div>
       <div class="overview-grid">
         <section class="card overview-pipeline" aria-labelledby="pipeline-title">
@@ -60,7 +67,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
         </section>
         <section class="card overview-schedule" aria-labelledby="schedule-title">
-          <h2 id="schedule-title">Upcoming appointments</h2>
+          <h2 id="schedule-title" tabindex="-1">Upcoming appointments</h2>
           <ul class="overview-rows">
             <li><b class="overview-date">Sep 8<br>10 AM</b><div><strong>Home inspection</strong><small>Jordan Rivera</small></div></li>
             <li><b class="overview-date">Sep 9<br>1 PM</b><div><strong>Listing consultation</strong><small>Morgan Brooks</small></div></li>
