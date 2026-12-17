@@ -25,6 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="theme-color" content="#14221c">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="overview.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -32,14 +33,56 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
   <header class="topbar">
-    <button class="brand" data-view="agent" aria-label="Return to agent demo"><span class="mark">AM</span><span><strong>Avery Morgan</strong><small>Hearth &amp; Harbor Realty</small></span></button>
-    <nav class="mode" aria-label="Choose a demo view"><button class="active" data-view="agent">Agent dashboard</button><button data-view="client">Client view</button></nav>
+    <button class="brand" data-view="overview" aria-label="Return to overview"><span class="mark">AM</span><span><strong>Avery Morgan</strong><small>Hearth &amp; Harbor Realty</small></span></button>
+    <nav class="mode" aria-label="Choose a demo view"><button class="active" data-view="overview" aria-current="page">Overview</button><button data-view="agent">Agent workspace</button><button data-view="client">Client view</button></nav>
     <span class="sample"><i></i>Interactive sample</span>
   </header>
   <div class="ribbon"><span>This is a fictional demo—no login or real client information.</span><button id="flip-view">See the client experience →</button></div>
 
   <main>
-    <section id="agent-view" class="admin-view">
+    <section id="overview-view" class="overview">
+      <header class="overview-header">
+        <div><p class="kicker">AGENT DASHBOARD</p><h1 tabindex="-1">Welcome, Avery.</h1><p>See where each client stands and what needs your attention next.</p></div>
+        <button class="primary" data-view="agent">Open agent workspace</button>
+      </header>
+      <div class="overview-summary" aria-label="Portfolio summary">
+        <div><strong>3</strong><span>Active clients</span><small>1 buyer · 1 seller · 1 lease</small></div>
+        <div><strong>3</strong><span>Upcoming appointments</span><small>Across all sample clients</small></div>
+        <div><strong id="review-count">2</strong><span id="review-label">Documents to review</span><small id="review-caption">Mark reviewed below</small></div>
+      </div>
+      <div class="overview-grid">
+        <section class="card overview-pipeline" aria-labelledby="pipeline-title">
+          <div class="overview-panel-head"><h2 id="pipeline-title">Client pipeline</h2><label>Journey type <select id="pipeline-filter"><option value="all">All clients</option><option>Buyer</option><option>Seller</option><option>Lease</option></select></label></div>
+          <ul class="overview-rows">
+            <li data-journey="Buyer"><div><strong>Jordan Rivera</strong><small>Buyer · 1428 Hawthorne Lane</small></div><span class="stage-tag" id="pipeline-stage">Under contract</span><button class="quiet" data-view="agent">Open workspace</button></li>
+            <li data-journey="Seller"><div><strong>Morgan Brooks</strong><small>Seller · Preparing to list</small></div><span class="stage-tag">Listing prep</span></li>
+            <li data-journey="Lease"><div><strong>Taylor Chen</strong><small>Lease · Downtown rental search</small></div><span class="stage-tag">Touring</span></li>
+          </ul>
+        </section>
+        <section class="card overview-schedule" aria-labelledby="schedule-title">
+          <h2 id="schedule-title">Upcoming appointments</h2>
+          <ul class="overview-rows">
+            <li><b class="overview-date">Sep 8<br>10 AM</b><div><strong>Home inspection</strong><small>Jordan Rivera</small></div></li>
+            <li><b class="overview-date">Sep 9<br>1 PM</b><div><strong>Listing consultation</strong><small>Morgan Brooks</small></div></li>
+            <li><b class="overview-date">Sep 10<br>4 PM</b><div><strong>Rental tour</strong><small>Taylor Chen</small></div></li>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="review-title">
+          <h2 id="review-title">Document review</h2>
+          <div class="review-row"><label><input type="checkbox" class="review-check"><span><strong>Pre-approval letter</strong><small>Jordan Rivera · Mark reviewed</small></span></label></div>
+          <div class="review-row"><label><input type="checkbox" class="review-check"><span><strong>Seller disclosure</strong><small>Morgan Brooks · Mark reviewed</small></span></label></div>
+          <p class="overview-status" id="review-status" role="status">2 documents awaiting review.</p>
+        </section>
+        <section class="card" aria-labelledby="activity-title">
+          <h2 id="activity-title">Recent client activity</h2>
+          <ul class="overview-rows" id="overview-activity">
+            <li><div><strong>Jordan uploaded a pre-approval letter</strong><small>Document · Buyer journey</small></div></li>
+            <li><div><strong>Morgan scheduled a listing consultation</strong><small>Appointment · Seller journey</small></div></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section id="agent-view" class="admin-view" hidden>
       <aside class="sidebar">
         <div class="side-title"><div><small>CLIENTS</small><strong>3 active journeys</strong></div><button aria-label="Add a client">+</button></div>
         <div class="client-list">
@@ -99,6 +142,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
   </main>
   <footer><span class="mark">TSS</span><div><strong>A sample client experience by Tiny Site Studios.</strong><small>Fictional names, addresses, and contact information are used throughout this demo.</small></div><a href="#">Back to top ↑</a></footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=overview"></script>
 </body>
 </html>
