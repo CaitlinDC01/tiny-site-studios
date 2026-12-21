@@ -62,41 +62,99 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </style>
   <link rel="stylesheet" href="brand-refresh.css?v=20260903l">
 
-  <style id="review-carousel-fixes">
-    .reviews{overflow:hidden}
-    .review-carousel-wrap{position:relative;padding:0 64px}
-    .review-carousel{display:flex;gap:20px;overflow-x:auto;padding:6px 0 18px;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none;align-items:stretch}
-    .review-carousel::-webkit-scrollbar{display:none}
-    .review-card{display:flex;flex:0 0 calc((100% - 40px)/3);min-width:0;min-height:470px;padding:30px;border:1px solid rgba(255,255,255,.18);border-radius:28px;background:rgba(255,255,255,.08);box-shadow:0 22px 50px rgba(0,0,0,.16);scroll-snap-align:start;flex-direction:column}
-    .review-card .stars{color:#ffc85a;font-size:1rem;letter-spacing:.12em}
-    .review-card h3{margin:18px 0 16px;color:#fff;font-family:"Fraunces",serif;font-size:clamp(1.45rem,2vw,2rem);line-height:1.12;letter-spacing:-.02em}
-    .review-card blockquote{margin:0;color:#e7eff7;font-size:.98rem;line-height:1.68}
-    .review-card > footer{margin-top:auto!important;padding:22px 0 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;background:transparent!important;color:#fff!important;font-weight:800!important;box-shadow:none!important}
-    .review-card > footer span{display:block;margin-top:5px;color:#bdd0e2!important;font-size:.78rem;font-weight:700;letter-spacing:.04em}
-    .review-arrow{position:absolute;top:50%;z-index:3;display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.32);border-radius:50%;color:#fff;background:rgba(24,8,38,.94);box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:1.15rem;cursor:pointer;transform:translateY(-50%);transition:.2s}
-    .review-arrow:hover{border-color:var(--coral);background:var(--coral);transform:translateY(-50%) translateY(-2px)}
-    .review-arrow-prev{left:5px}
-    .review-arrow-next{right:5px}
-    .review-cta{display:flex;justify-content:center;margin-top:22px}
-    .review-all{border-color:#fff!important;color:var(--navy)!important;background:#fff!important;box-shadow:4px 4px 0 var(--teal)!important}
-    .review-all:hover{border-color:var(--coral)!important;color:#fff!important;background:var(--coral)!important}
-    @media(max-width:1050px){.review-card{flex-basis:calc((100% - 20px)/2)}}
-    @media(max-width:680px){
-      .review-carousel-wrap{padding:0 45px}
-      .review-card{flex-basis:100%;min-height:0;padding:24px}
-      .review-card h3{font-size:1.65rem}
-      .review-arrow{width:40px;height:40px}
-      .review-arrow-prev{left:0}.review-arrow-next{right:0}
-      .review-cta{margin-top:18px}.review-all{width:100%;text-align:center}
-    }
-  </style>
+  <style id="studio-stories">
+html{scroll-padding-top:106px}
+nav{top:10px;width:min(1320px,96%);margin:10px auto 0;border:1.5px solid var(--navy);border-radius:18px;box-shadow:0 5px 20px #281c2c16}
+nav .shell{min-height:70px;width:calc(100% - 32px)}
+nav .navlinks{gap:clamp(10px,1vw,16px)}
+nav .navlinks a{font-size:.82rem}
+nav .navlinks.open{top:calc(100% + 8px);max-height:calc(100dvh - 110px);overflow:auto}
+@media(max-width:1280px){
+ nav .shell{position:relative;min-height:64px}
+ nav .nav-menu-button{display:grid}
+ nav .navlinks{display:none}
+ nav .navlinks.open{position:absolute;right:0;width:min(360px,100%);display:flex;flex-direction:column;align-items:stretch;padding:12px;background:var(--paper);border:2px solid var(--navy);border-radius:16px;gap:0}
+ nav .navlinks a{padding:10px}
+}
+#reviews{background:radial-gradient(ellipse at center,#472050,transparent 72%),var(--navy-2);border-radius:clamp(24px,5vw,78px);overflow:clip;text-align:center;padding:80px 0 60px}
+#reviews h2,#faq h2{margin:14px auto 24px}
+#reviews em{color:#ffbcb3}
+#reviews .reviews-rating{justify-content:center}
+.story-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));max-width:1200px;margin:36px auto;gap:20px;padding:0 16px}
+.story{display:flex;flex-direction:column;align-items:start;text-align:left;padding:28px;gap:18px;color:var(--navy);background:#e4cbfc;border-radius:26px;min-width:0}
+.story:nth-child(2){background:var(--cream)}
+.story:nth-child(3){background:#ffb065}
+.story:nth-child(4){background:#84e1c3}
+.story:nth-child(5){background:#ff9488}
+.story:nth-child(6){background:#b9dcff}
+.story img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 4px 14px #281c2c22}
+.story small,.story-dialog small{font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.71rem}
+.story h3{font:600 clamp(1.55rem,2.2vw,2.2rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0}
+.story strong{margin-top:auto}
+.story button,.story-controls button,.story-dialog button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;font-weight:700;min-height:44px;padding:0}
+.story button{text-decoration:underline;text-underline-offset:5px;font-size:.88rem}
+.story-controls{display:none}
+.story-dialog{width:min(540px,92%);max-height:84dvh;background:var(--cream);color:var(--navy);border:none;border-radius:24px;text-align:left;padding:30px}
+.story-dialog::backdrop{background:#17091fd9}
+.story-dialog blockquote{margin:18px 0;font:1.24rem/1.5 Georgia,serif}
+.story-dialog button{display:block;margin:10px 0 0 auto}
+body:has(.story-dialog[open]){overflow:hidden}
+#reviews .review-all{background:var(--cream);color:var(--navy);border:none;max-width:90%}
+#reviews :focus-visible,#faq :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(min-width:960px) and (min-height:660px) and (prefers-reduced-motion:no-preference){
+ .rolling .story-track{height:310vh}
+ .rolling .story-stage{position:sticky;top:80px;height:calc(100vh - 80px);max-width:none;margin:0;display:block;overflow:clip;perspective:1150px}
+ .rolling .story{position:absolute;top:48%;left:50%;width:clamp(520px,41vw,720px);height:clamp(330px,42vh,410px);display:grid;grid-template-columns:1fr 43%;grid-template-rows:auto 1fr auto auto;gap:10px 22px;padding:22px;align-items:center;will-change:transform}
+ .rolling .story img{grid-area:1/2/5/3;height:100%;object-position:top left;min-height:0}
+ .rolling .story:nth-child(even) img{grid-column:1}
+ .rolling .story:nth-child(even){grid-template-columns:43% 1fr}
+ .rolling .story:not(:has(img)){display:flex;width:clamp(310px,23vw,390px);align-items:start;gap:18px;padding:32px}
+ .rolling .story strong{margin:0}
+ .rolling .story:not(:has(img)) strong{margin-top:auto}
+ .rolling .story button{justify-self:start}
+ .rolling .story-controls{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;font-variant-numeric:tabular-nums;background:var(--navy-2);border-radius:40px;padding:6px}
+ .story-controls button{border:1px solid #ffffff70;border-radius:50%;width:44px;font-size:1.25rem}
+ .story-controls button:hover{background:var(--teal-dark)}
+ .story-controls button:disabled{opacity:.4;cursor:default}
+}
+#faq{text-align:center;padding:clamp(60px,8vw,128px) 16px}
+#faq em{color:var(--teal-dark)}
+.qa{display:grid;grid-template-columns:1fr 1fr;text-align:left;background:#e5eee7;border-radius:34px;padding:16px;max-width:900px;margin:44px auto 0;color:var(--navy)}
+.questions{background:var(--teal-dark);color:white;border-radius:20px;padding:22px 14px}
+.qa h3{font:600 1.4rem Fraunces,Georgia,serif;margin:0 12px 16px}
+.questions button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:none;border:none;color:inherit;width:100%;font-weight:700;padding:14px;border-radius:10px;cursor:pointer;line-height:1.35}
+.questions button:hover{background:#ffffff18}
+.questions button[aria-pressed=true]{background:#ffffff28}
+.questions button[aria-pressed=true]:after{content:'→'}
+.answer{padding:22px}
+.answer h3{margin-left:0}
+.answer p:first-of-type{margin:24px 0 14px auto;text-align:right;max-width:90%;font-weight:600}
+.answer p+p{background:var(--paper);padding:18px;border-radius:18px 18px 18px 3px;margin-bottom:12px}
+.answer b{display:inline-grid;place-items:center;background:var(--navy);color:white;font:700 1rem Georgia;width:36px;height:36px;border-radius:50%;margin-right:10px}
+.answer a{font-weight:700}
+@media(max-width:720px){
+ .qa{display:block;padding:10px;margin-top:28px}
+ .questions{padding:16px 10px}
+ .questions button{padding:12px;font-size:.94rem}
+ .answer{padding:18px 10px}
+ .answer h3,.answer p:first-of-type{display:none}
+ .questions button[aria-pressed=true]:after{content:'↓'}
+ .story-stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;padding-bottom:14px}
+ .story{flex:0 0 92%;scroll-snap-align:start;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;transform:none;opacity:1}}
+@media(max-width:720px){.questions .answer{color:var(--navy);background:#e5eee7;border-radius:15px;margin:8px 0;padding:8px 12px 14px}.questions .answer p+p{margin-top:6px}.questions .answer a{font-size:.9rem}}
+.rolling .story{overflow-wrap:anywhere}
+@media(min-width:960px) and (min-height:660px){.rolling .story h3{font-size:clamp(1.45rem,min(2.05vw,3.65vh),2.2rem)}}
+</style>
+
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8J7TKVS"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-  <nav><div class="shell"><a class="brand" href="#top"><span class="brand-mark">TS</span><span class="wordmark"><strong>Tiny Site Studios</strong><span>Designed with delight</span></span></a><button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation">☰</button><div class="navlinks" id="main-menu"><a href="https://guestbook.tinysitestudios.com/">Guestbook Live</a><a href="weddings/">Weddings</a><a href="careers/">Career Studio</a><a href="business/">Business Studio</a><a href="#offers">What I make</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="https://tinysitestudios.myshopify.com/" target="_blank" rel="noopener">Shop ↗</a><a class="button" href="/contact/">Start a project</a></div></div></nav>
+  <nav><div class="shell"><a class="brand" href="#top"><span class="brand-mark">TS</span><span class="wordmark"><strong>Tiny Site Studios</strong><span>Designed with delight</span></span></a><button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation">☰</button><div class="navlinks" id="main-menu"><a href="https://guestbook.tinysitestudios.com/">Guestbook Live</a><a href="weddings/">Weddings</a><a href="careers/">Career Studio</a><a href="business/">Business Studio</a><a href="#offers">What I make</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://tinysitestudios.myshopify.com/" target="_blank" rel="noopener">Shop ↗</a><a class="button" href="/contact/">Start a project</a></div></div></nav>
   <main id="top">
     <header class="hero"><div class="shell hero-grid"><div class="hero-copy"><div class="eyebrow">Creative websites · thoughtful tools · made for real life</div><h1>Small sites. <em>Big possibilities.</em></h1><p>Tiny Site Studios turns personal ideas, big moments, and complicated information into digital experiences that feel unmistakably yours—and genuinely useful.</p><div class="actions"><a class="button" href="#offers">See what I make</a><a class="button light" href="/contact/">Dream something up →</a></div><a class="hero-rating" href="https://share.google/1Ime81tkzVYWbwqyK" target="_blank" rel="noopener" aria-label="See Tiny Site Studios reviews on Google"><span class="stars" aria-hidden="true">★★★★★</span><span>5.0 on Google</span><span class="google-word">See reviews ↗</span></a></div><div class="hero-collage" aria-label="Three kinds of Tiny Site Studios projects"><span class="spark"></span><a class="hero-tile" href="#moments"><img src="assets/graduation-hub.png" alt="Family Graduation Command Center website"><span class="tile-label"><small>Moments + events</small><strong>One place for every detail</strong></span></a><a class="hero-tile" href="careers/"><img src="assets/ask-caitlin.png" alt="Ask Caitlin interactive career profile"><span class="tile-label"><small>Career + professional</small><strong>Show more than a résumé can</strong></span></a><a class="hero-tile" href="#systems"><img src="assets/kidventure.png" alt="A colorful custom family activity dashboard"><span class="tile-label"><small>Dashboards + tools</small><strong>Built around how you live</strong></span></a></div></div></header>
 
@@ -130,21 +188,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div></div></section>
 
 
-    <section class="reviews" id="reviews"><div class="shell"><div class="section-head reveal"><div class="eyebrow" style="color:#ffb9b5">5-star Google reviews</div><h2>Tiny sites. Big love.</h2><div class="reviews-rating" aria-label="5 out of 5 stars on Google"><span class="stars" aria-hidden="true">★★★★★</span><span>5.0 on Google</span></div><p>Real people. Real problems. Tiny sites built to make life a little easier.</p></div>
-      <div class="review-carousel-wrap reveal">
-        <button class="review-arrow review-arrow-prev" type="button" data-review-direction="-1" aria-label="Previous review">←</button>
-        <div class="review-carousel" id="review-carousel" tabindex="0" aria-label="Client reviews">
-          <article class="review-card"><div class="stars" aria-hidden="true">★★★★★</div><h3>“It feels personal, practical, and genuinely helpful.”</h3><blockquote>“Caitlin created a custom law school dashboard for me as I started my 1L year, and it has made keeping up with everything feel so much more manageable. I can see my classes, assignments, readings, exams, deadlines, course information, and notes all in one place instead of trying to keep track of everything across syllabi, emails, Canvas, and random reminders. She took my syllabi and turned all of that information into something organized, easy to use, and much less overwhelming.”</blockquote><footer>— Kita Kay<span>★★★★★ Google Review</span></footer></article>
-          <article class="review-card"><div class="stars" aria-hidden="true">★★★★★</div><h3>“It actually felt useful instead of like another generic planning app.”</h3><blockquote>“Caitlin built a custom site for our girls’ cruise and honestly, seven women trying to keep track of packing lists, theme nights, plans and cruise details in one group chat is exactly as chaotic as it sounds. Having everything in one place made it so much easier to find what we needed without scrolling through 400 messages trying to remember who said what.”</blockquote><footer>— Steph Coulter<span>★★★★★ Google Review</span></footer></article>
-          <article class="review-card"><div class="stars" aria-hidden="true">★★★★★</div><h3>“Excellent, unique service and a great value!”</h3><blockquote>“I recently took a guy's trip for my best friend's retirement from the Navy. We were able to organize our trip (which was part road trip, part some of the guys flying in) with dates and times for everyone to access, upload pictures, notes, reminders...you name it.”</blockquote><footer>— Eric Zwerneman<span>★★★★★ Google Review</span></footer></article>
-          <article class="review-card"><div class="stars" aria-hidden="true">★★★★★</div><h3>“I’m so impressed with how thoughtfully it was designed.”</h3><blockquote>“Caitlin created a personalized nursing school app for me, and I’m so impressed with how thoughtfully it was designed. It includes my Chamberlain courses, assignments, due dates, syllabi, study tools, and even a prayer corner. I can update everything myself and access it from both my phone and computer. She listened to my feedback, made the app easy to navigate, and tailored it to what I actually need as a nursing student.”</blockquote><footer>— Shonda Espinoza<span>★★★★★ Google Review</span></footer></article>
-          <article class="review-card"><div class="stars" aria-hidden="true">★★★★★</div><h3>“It was easy to use, personalized, and such a unique addition to our family gathering.”</h3><blockquote>“Caitlin created a Guestbook Live page for our Miller Family Fun Day and it was such a great way to bring everything from the event together in one place. Family members could easily scan the QR code and add photos, messages, and memories throughout the day, which made it really fun and interactive. We ended up with a digital collection of the day that everyone can look back on instead of having photos and memories scattered across different phones and group texts.”</blockquote><footer>— Denise Miller<span>★★★★★ Google Review</span></footer></article>
-          <article class="review-card"><div class="stars" aria-hidden="true">★★★★★</div><h3>“CC was quick with production, extremely responsive, and FANTASTIC to work with.”</h3><blockquote>“A HUGE thank you to Tiny Site Studios for taking an idea I had and turning it into an actual client portal for my real estate business. I wanted something that would make the entire transaction easier and more organized for both my clients AND me. She listened to what I wanted, understood the purpose behind it, and turned it into something I can actually use.”</blockquote><footer>— Shanna Paul<span>★★★★★ Google Review</span></footer></article>
-        </div>
-        <button class="review-arrow review-arrow-next" type="button" data-review-direction="1" aria-label="Next review">→</button>
-      </div>
+    <section class="reviews" id="reviews" aria-labelledby="stories-title">
+      <div class="eyebrow" style="color:#ffb9b5">Client reviews</div>
+      <h2 id="stories-title">Tiny sites. <em>Big love.</em></h2>
+      <div class="reviews-rating"><span class="stars" aria-hidden="true">★★★★★</span>5.0 on Google</div>
+      <div class="story-track"><div class="story-stage">
+        <article class="story"><img src="assets/kitas-docket-app.jpg" alt=""><small>Law school dashboard</small><h3>“It feels personal, practical, and genuinely helpful.”</h3><strong>Kita Kay</strong>
+          <button type="button" aria-label="Read Kita Kay’s full review">Read full review ↗</button>
+          <dialog class="story-dialog" aria-label="Kita Kay’s review"><small>Law school dashboard</small><blockquote>“Caitlin created a custom law school dashboard for me as I started my 1L year, and it has made keeping up with everything feel so much more manageable. I can see my classes, assignments, readings, exams, deadlines, course information, and notes all in one place instead of trying to keep track of everything across syllabi, emails, Canvas, and random reminders. She took my syllabi and turned all of that information into something organized, easy to use, and much less overwhelming.”</blockquote><strong>Kita Kay</strong><button type="button">Close ×</button></dialog>
+        </article>
+        <article class="story"><small>Cruise planner</small><h3>“It actually felt useful instead of like another generic planning app.”</h3><strong>Steph Coulter</strong>
+          <button type="button" aria-label="Read Steph Coulter’s full review">Read full review ↗</button>
+          <dialog class="story-dialog" aria-label="Steph Coulter’s review"><small>Cruise planner</small><blockquote>“Caitlin built a custom site for our girls’ cruise and honestly, seven women trying to keep track of packing lists, theme nights, plans and cruise details in one group chat is exactly as chaotic as it sounds. Having everything in one place made it so much easier to find what we needed without scrolling through 400 messages trying to remember who said what.”</blockquote><strong>Steph Coulter</strong><button type="button">Close ×</button></dialog>
+        </article>
+        <article class="story"><small>Retirement trip</small><h3>“Excellent, unique service and a great value!”</h3><strong>Eric Zwerneman</strong>
+          <button type="button" aria-label="Read Eric Zwerneman’s full review">Read full review ↗</button>
+          <dialog class="story-dialog" aria-label="Eric Zwerneman’s review"><small>Retirement trip</small><blockquote>“I recently took a guy's trip for my best friend's retirement from the Navy. We were able to organize our trip (which was part road trip, part some of the guys flying in) with dates and times for everyone to access, upload pictures, notes, reminders...you name it.”</blockquote><strong>Eric Zwerneman</strong><button type="button">Close ×</button></dialog>
+        </article>
+        <article class="story"><img src="assets/shondas-nursing.png" alt=""><small>Nursing school app</small><h3>“I’m so impressed with how thoughtfully it was designed.”</h3><strong>Shonda Espinoza</strong>
+          <button type="button" aria-label="Read Shonda Espinoza’s full review">Read full review ↗</button>
+          <dialog class="story-dialog" aria-label="Shonda Espinoza’s review"><small>Nursing school app</small><blockquote>“Caitlin created a personalized nursing school app for me, and I’m so impressed with how thoughtfully it was designed. It includes my Chamberlain courses, assignments, due dates, syllabi, study tools, and even a prayer corner. I can update everything myself and access it from both my phone and computer. She listened to my feedback, made the app easy to navigate, and tailored it to what I actually need as a nursing student.”</blockquote><strong>Shonda Espinoza</strong><button type="button">Close ×</button></dialog>
+        </article>
+        <article class="story"><img src="assets/guestbook-live-events-square.png" alt=""><small>Guestbook Live</small><h3>“It was easy to use, personalized, and such a unique addition to our family gathering.”</h3><strong>Denise Miller</strong>
+          <button type="button" aria-label="Read Denise Miller’s full review">Read full review ↗</button>
+          <dialog class="story-dialog" aria-label="Denise Miller’s review"><small>Guestbook Live</small><blockquote>“Caitlin created a Guestbook Live page for our Miller Family Fun Day and it was such a great way to bring everything from the event together in one place. Family members could easily scan the QR code and add photos, messages, and memories throughout the day, which made it really fun and interactive. We ended up with a digital collection of the day that everyone can look back on instead of having photos and memories scattered across different phones and group texts.”</blockquote><strong>Denise Miller</strong><button type="button">Close ×</button></dialog>
+        </article>
+        <article class="story"><img src="assets/shanna-client-hub.jpg" alt=""><small>Real estate portal</small><h3>“CC was quick with production, extremely responsive, and FANTASTIC to work with.”</h3><strong>Shanna Paul</strong>
+          <button type="button" aria-label="Read Shanna Paul’s full review">Read full review ↗</button>
+          <dialog class="story-dialog" aria-label="Shanna Paul’s review"><small>Real estate portal</small><blockquote>“A HUGE thank you to Tiny Site Studios for taking an idea I had and turning it into an actual client portal for my real estate business. I wanted something that would make the entire transaction easier and more organized for both my clients AND me. She listened to what I wanted, understood the purpose behind it, and turned it into something I can actually use.”</blockquote><strong>Shanna Paul</strong><button type="button">Close ×</button></dialog>
+        </article>
+        <div class="story-controls"><button value="-1" aria-label="Previous review">←</button><span></span><button value="1" aria-label="Next review">→</button></div>
+      </div></div>
       <div class="review-cta"><a class="button review-all" href="https://share.google/1Ime81tkzVYWbwqyK" target="_blank" rel="noopener">See all of our 5-star Google reviews →</a></div>
-    </div></section>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="eyebrow">FAQs</div><h2 id="faq-title">A few <em>good questions.</em></h2>
+      <div class="qa"><div class="questions"><h3>Questions</h3>
+        <button type="button" aria-controls="reply" aria-pressed="true" data-answer="Tell me what you’re trying to do and who needs to use it. Even “I’m tired of digging through the group chat for trip details” gives us a place to start.">What if I only have a rough idea?</button>
+        <button type="button" aria-controls="reply" aria-pressed="false" data-answer="A custom one-page site is $75. Tiny Site Plus is $100 and includes updates for up to three months. Interactive projects start at $150. I’ll confirm the scope with you before building.">What does a tiny site cost?</button>
+        <button type="button" aria-controls="reply" aria-pressed="false" data-answer="Yes. We can start with what customers need to do, like browse your work, request a quote, or check on their project. Business Studio has examples to explore.">Can you build something for my business?</button>
+        <button type="button" aria-controls="reply" aria-pressed="false" data-answer="Send any dates, links, photos, or text you already have. If you’ve seen a design you love, a screenshot and a quick note about what caught your eye are helpful, too.">What should I send you?</button>
+        <button type="button" aria-controls="reply" aria-pressed="false" data-answer="Yes. I design for the people opening your link, whether they’re checking a schedule on their phone or working from a laptop.">Will it work on a phone?</button>
+        <button type="button" aria-controls="reply" aria-pressed="false" data-answer="The basic Tiny Site includes two to three rounds of revisions or updates. For details that keep changing, Tiny Site Plus includes updates for up to three months. Larger additions may need a separate quote.">Can I make changes after we start?</button>
+      </div><div class="answer"><h3>From Caitlin</h3><div id="reply" aria-live="polite" aria-atomic="true"><p>What if I only have a rough idea?</p><p>Tell me what you’re trying to do and who needs to use it. Even “I’m tired of digging through the group chat for trip details” gives us a place to start.</p></div><b aria-hidden="true">TS</b><a href="/contact/">Ask me something else →</a></div></div>
+    </section>
 
     <section id="pricing"><div class="shell"><div class="section-head reveal"><div class="eyebrow">A clear place to begin</div><h2>Choose the right size for your idea.</h2><p>These are starting points. Career packages, wedding collections, and especially custom systems may be scoped separately when the project needs more.</p></div><div class="pricing">
       <article class="price-card reveal"><div class="eyebrow">Mostly one-and-done</div><h3>Tiny Site</h3><div class="price">$75</div><ul><li>Custom one-page site</li><li>2–3 iterations or updates</li><li>Ideal for trips, celebrations, and simple hubs</li><li>Mobile-friendly final site</li></ul><a class="button" href="/contact/">Start here</a></article>
@@ -163,11 +250,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     menuButton.addEventListener('click',()=>{const open=mainMenu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
     mainMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainMenu.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';menuButton.setAttribute('aria-label','Open navigation')}));
     const tabs=[...document.querySelectorAll('.path-tab')];
+    document.querySelector('a[href="#systems"]').addEventListener("click",e=>{e.preventDefault();document.querySelector('[data-path="systems"]').click();document.querySelector("#offers").scrollIntoView()});
     const panels=[...document.querySelectorAll('.path-panel')];
     tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(item=>item.setAttribute('aria-selected','false'));panels.forEach(panel=>panel.classList.remove('active'));tab.setAttribute('aria-selected','true');document.querySelector(`[data-panel="${tab.dataset.path}"]`).classList.add('active')}));
 
-    const reviewCarousel=document.querySelector('#review-carousel');
-    document.querySelectorAll('[data-review-direction]').forEach(button=>button.addEventListener('click',()=>{if(!reviewCarousel)return;const card=reviewCarousel.querySelector('.review-card');const gap=parseFloat(getComputedStyle(reviewCarousel).gap)||20;const amount=(card?card.getBoundingClientRect().width:reviewCarousel.clientWidth)+gap;reviewCarousel.scrollBy({left:Number(button.dataset.reviewDirection)*amount,behavior:'smooth'})}));
+    const reviews=document.querySelector('#reviews');
+    const track=reviews.querySelector('.story-track');
+    const cards=[...track.querySelectorAll('.story')];
+    const controls=track.querySelector('.story-controls');
+    const motion=matchMedia('(min-width:960px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
+    let active=0,queued=false;
+    function paintStories(){
+      queued=false;
+      reviews.classList.toggle('rolling',motion.matches);
+      if(!motion.matches){
+        cards.forEach(card=>{card.style.visibility="";card.style.transform="";card.inert=false});
+        return;
+      }
+      const rect=track.getBoundingClientRect();
+      const raw=Math.max(0,Math.min(1,(80-rect.top)/(rect.height-innerHeight+80)))*(cards.length-1);
+      const progress=raw-Math.sin(raw*2*Math.PI)*.09;
+      active=Math.round(progress);
+      cards.forEach((card,i)=>{
+        const d=progress-i;
+        card.style.visibility=Math.abs(d)>1.6?"hidden":"visible";
+        const tilt=Math.min(1,Math.abs(d));
+        card.style.transform='translate(-50%,-50%) translate('+d*45+'vw,'+(-d*29)+'vh) rotateY('+(-d*24)+'deg) rotateX('+(tilt*18)+'deg) scale('+(1-tilt*.12)+')';
+        card.inert=i!==active;
+      });
+      controls.querySelector('span').textContent=(active+1)+' / '+cards.length;
+      controls.firstElementChild.disabled=active===0;
+      controls.lastElementChild.disabled=active===cards.length-1;
+    }
+    function scheduleStories(){
+      if(!queued){queued=true;requestAnimationFrame(paintStories)}
+    }
+    controls.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+      const rect=track.getBoundingClientRect();
+      scrollBy({top:rect.top-80+(rect.height-innerHeight+80)*(active+Number(button.value))/(cards.length-1),behavior:'smooth'});
+    });
+    cards.forEach(card=>{
+      const dialog=card.querySelector('dialog');
+      card.querySelector('button').onclick=()=>dialog.showModal();
+      dialog.querySelector('button').onclick=()=>dialog.close();
+    });
+    motion.addEventListener('change',scheduleStories);
+    addEventListener('resize',scheduleStories);
+    addEventListener('load',scheduleStories);
+    addEventListener('scroll',()=>{if(motion.matches)scheduleStories()},{passive:true});
+    paintStories();
+
+    const questions=document.querySelectorAll('.questions button');
+    const reply=document.querySelector('.answer');
+    questions.forEach(button=>button.onclick=()=>{
+      questions.forEach(q=>q.setAttribute('aria-pressed',String(q===button)));
+      reply.querySelector('p').textContent=button.textContent;
+      reply.querySelector('p+p').textContent=button.dataset.answer;
+    });
+    const narrow=matchMedia('(max-width:720px)');
+    function positionReply(){
+      const selected=document.querySelector('.questions [aria-pressed=true]');
+      if(narrow.matches)selected.after(reply);
+      else document.querySelector('.qa').append(reply);
+    }
+    questions.forEach(button=>button.addEventListener('click',()=>{
+      positionReply();
+      if(narrow.matches)button.scrollIntoView({block:"start"});
+    }));
+    narrow.addEventListener('change',positionReply);
+    positionReply();
     const reveal=()=>document.querySelectorAll('.reveal:not(.visible)').forEach(item=>{if(item.getBoundingClientRect().top<window.innerHeight-70)item.classList.add('visible')});
     reveal();addEventListener('scroll',reveal,{passive:true});
   </script>
